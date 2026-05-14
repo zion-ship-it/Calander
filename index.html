@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7c948">
+    <title>Calender</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="season-scene" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Calender</p>
+          <h1 id="monthTitle">Month Year</h1>
+        </div>
+        <div class="top-actions" aria-label="Calendar controls">
+          <button class="icon-button" id="prevMonth" type="button" aria-label="Previous month">‹</button>
+          <button class="today-button" id="todayButton" type="button">Today</button>
+          <button class="icon-button" id="nextMonth" type="button" aria-label="Next month">›</button>
+        </div>
+      </header>
+
+      <section class="month-visual" aria-label="Seasonal month image">
+        <div id="monthPhoto" class="month-photo"></div>
+      </section>
+
+      <section class="tool-row" aria-label="App navigation">
+        <button class="tool is-active" data-view="calendar" type="button">Month</button>
+        <button class="tool" data-view="list" type="button">A-Z</button>
+        <button class="tool" data-open-create type="button">Add</button>
+        <button class="tool" data-view="admin" type="button">Admin</button>
+      </section>
+
+      <label class="search-wrap">
+        <span>Search</span>
+        <input id="searchInput" type="search" placeholder="Opposite Day, pancakes, movies...">
+      </label>
+
+      <section id="calendarView" class="view is-active" aria-label="Month calendar">
+        <div class="weekday-row" aria-hidden="true">
+          <span>Sun</span>
+          <span>Mon</span>
+          <span>Tue</span>
+          <span>Wed</span>
+          <span>Thu</span>
+          <span>Fri</span>
+          <span>Sat</span>
+        </div>
+        <div id="calendarGrid" class="calendar-grid"></div>
+      </section>
+
+      <section id="listView" class="view" aria-label="A to Z holidays">
+        <div id="azRail" class="az-rail"></div>
+        <div id="holidayList" class="holiday-list"></div>
+      </section>
+
+      <section id="adminView" class="view" aria-label="Admin">
+        <div id="adminLocked" class="admin-panel">
+          <h2>Admin</h2>
+          <p class="quiet">What has keys but cannot open locks?</p>
+          <label>
+            <span>Answer</span>
+            <input id="adminPassword" type="password" autocomplete="current-password">
+          </label>
+          <button id="unlockAdmin" type="button">Unlock</button>
+          <p id="adminMessage" class="form-message" role="status"></p>
+        </div>
+
+        <div id="adminUnlocked" class="admin-panel is-hidden">
+          <div class="panel-heading">
+            <h2>Admin</h2>
+            <button id="lockAdmin" class="ghost-button" type="button">Lock</button>
+          </div>
+          <form id="adminHolidayForm" class="holiday-form">
+            <input type="hidden" name="id">
+            <div class="form-grid">
+              <label>
+                <span>Name</span>
+                <input name="name" required>
+              </label>
+              <label>
+                <span>Date</span>
+                <input name="date" type="date" required>
+              </label>
+              <label>
+                <span>Category</span>
+                <input name="category" value="Invented" required>
+              </label>
+              <label>
+                <span>Region</span>
+                <select name="region">
+                  <option>Global</option>
+                  <option>USA</option>
+                  <option>Europe</option>
+                  <option>Asia</option>
+                  <option>Internet</option>
+                  <option>Local/Custom</option>
+                </select>
+              </label>
+              <label>
+                <span>Type</span>
+                <select name="type">
+                  <option value="invented">Invented</option>
+                  <option value="real">Real</option>
+                  <option value="release">Release</option>
+                  <option value="school">School</option>
+                  <option value="internet">Internet</option>
+                </select>
+              </label>
+              <label>
+                <span>Color</span>
+                <input name="color" type="color" value="#ef8354">
+              </label>
+              <label class="check-row">
+                <input name="repeatsYearly" type="checkbox" checked>
+                <span>Repeats yearly</span>
+              </label>
+            </div>
+            <label>
+              <span>Description</span>
+              <textarea name="description" rows="3" required></textarea>
+            </label>
+            <label>
+              <span>Notes</span>
+              <textarea name="notes" rows="2"></textarea>
+            </label>
+            <div class="form-actions">
+              <button type="submit">Save holiday</button>
+              <button id="clearAdminForm" class="ghost-button" type="button">Clear</button>
+            </div>
+          </form>
+          <div id="adminHolidayList" class="holiday-list compact"></div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="dayDialog">
+      <form method="dialog" class="dialog-frame">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow" id="dayMeta">Date</p>
+            <h2 id="dayTitle">Day</h2>
+          </div>
+          <button class="icon-button" value="cancel" aria-label="Close">×</button>
+        </div>
+        <div id="dayHolidayList" class="holiday-list"></div>
+        <button data-open-create type="button">Add holiday here</button>
+      </form>
+    </dialog>
+
+    <dialog id="holidayDialog">
+      <form id="customHolidayForm" class="dialog-frame holiday-form">
+        <div class="panel-heading">
+          <h2>Create Holiday</h2>
+          <button class="icon-button" id="closeHolidayDialog" type="button" aria-label="Close">×</button>
+        </div>
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <label>
+            <span>Name</span>
+            <input name="name" required>
+          </label>
+          <label>
+            <span>Date</span>
+            <input name="date" type="date" required>
+          </label>
+          <label>
+            <span>Category</span>
+            <input name="category" value="Custom" required>
+          </label>
+          <label>
+            <span>Region</span>
+            <select name="region">
+              <option>Local/Custom</option>
+              <option>Global</option>
+              <option>USA</option>
+              <option>Europe</option>
+              <option>Asia</option>
+              <option>Internet</option>
+            </select>
+          </label>
+          <label>
+            <span>Label</span>
+            <select name="type">
+              <option value="invented">Invented</option>
+              <option value="real">Real</option>
+              <option value="internet">Internet</option>
+              <option value="school">School</option>
+              <option value="release">Release</option>
+            </select>
+          </label>
+          <label>
+            <span>Color</span>
+            <input name="color" type="color" value="#f7c948">
+          </label>
+          <label class="check-row">
+            <input name="repeatsYearly" type="checkbox" checked>
+            <span>Repeats yearly</span>
+          </label>
+        </div>
+        <label>
+          <span>Description</span>
+          <textarea name="description" rows="3" required></textarea>
+        </label>
+        <label>
+          <span>Notes</span>
+          <textarea name="notes" rows="2"></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="submit">Save</button>
+          <button id="deleteCustomHoliday" class="danger-button is-hidden" type="button">Delete</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Calender icon">
+  <rect width="512" height="512" rx="96" fill="#fffdf7"/>
+  <rect x="72" y="116" width="368" height="316" rx="38" fill="#18202f"/>
+  <rect x="72" y="116" width="368" height="86" rx="38" fill="#ef8354"/>
+  <circle cx="160" cy="116" r="22" fill="#2d9cdb"/>
+  <circle cx="352" cy="116" r="22" fill="#78a85a"/>
+  <g fill="#fffdf7">
+    <rect x="120" y="244" width="64" height="52" rx="14"/>
+    <rect x="224" y="244" width="64" height="52" rx="14"/>
+    <rect x="328" y="244" width="64" height="52" rx="14"/>
+    <rect x="120" y="330" width="64" height="52" rx="14"/>
+    <rect x="224" y="330" width="64" height="52" rx="14"/>
+  </g>
+  <path d="M356 329l18 36 40 6-29 28 7 40-36-19-36 19 7-40-29-28 40-6z" fill="#f7c948"/>
+</svg>
